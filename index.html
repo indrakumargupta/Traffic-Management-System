@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Smart Traffic Management System - interactive traffic operations dashboard">
+  <title>FlowGrid | Smart Traffic Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="FlowGrid home">
+        <span class="brand-mark"><i></i><i></i><i></i><i></i></span>
+        <span>flow<span class="brand-accent">grid</span><small>TRAFFIC OPERATIONS</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-menu" aria-label="Main navigation">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">▦</span> Overview</button>
+        <button class="nav-item" data-page="live"><span class="nav-icon">⌁</span> Live traffic <b class="nav-live"></b></button>
+        <button class="nav-item" data-page="signals"><span class="nav-icon">◉</span> Signal control</button>
+        <button class="nav-item" data-page="analytics"><span class="nav-icon">▥</span> Analytics</button>
+        <button class="nav-item" data-page="violations"><span class="nav-icon">⚑</span> Violations <span class="nav-count" id="violationNavCount">4</span></button>
+      </nav>
+      <div class="side-label second-label">MANAGEMENT</div>
+      <nav class="nav-menu">
+        <button class="nav-item" data-page="intersections"><span class="nav-icon">⌖</span> Intersections</button>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="system-card">
+          <div class="system-card-top"><span class="pulse-dot"></span> SYSTEM STATUS <strong>ONLINE</strong></div>
+          <p>All demo services are running normally.</p>
+          <div class="system-progress"><span></span></div>
+          <small>Simulation environment</small>
+        </div>
+        <div class="profile">
+          <div class="avatar">AD</div><div><strong>Admin Desk</strong><small>Traffic operator</small></div><button class="more-btn" title="Profile options">···</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+          <div><div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbPage">Overview</strong></div><div class="page-heading" id="pageHeading">Traffic overview</div></div>
+        </div>
+        <div class="topbar-right">
+          <div class="live-clock"><span class="pulse-dot"></span><span>LIVE SIMULATION</span><strong id="clock">--:--:--</strong></div>
+          <button class="icon-btn" id="refreshBtn" title="Refresh simulation">↻</button>
+          <button class="icon-btn notification-btn" id="notificationBtn" title="Notifications">♧<i></i></button>
+          <div class="top-avatar">AD</div>
+        </div>
+      </header>
+
+      <section class="page active" id="page-overview">
+        <div class="welcome-row">
+          <div><p class="eyebrow">THURSDAY, DECEMBER 24, 2026 <span class="eyebrow-line"></span> CONTROL CENTER</p><h1>Good afternoon, Operator <span class="wave">✦</span></h1><p class="subheading">Here's what's happening across your traffic network today.</p></div>
+          <div class="welcome-actions"><select id="cityFilter" class="select-control" aria-label="Select city"><option value="all">All cities</option><option>Lucknow</option><option>Delhi</option><option>Mumbai</option><option>Bengaluru</option><option>Jaipur</option></select><button class="primary-btn" id="addIntersectionBtn">＋ Add intersection</button></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total vehicles</span><span class="stat-icon blue">▣</span></div><div class="stat-value" id="totalVehicles">12,486</div><div class="stat-foot"><span class="trend positive">↗ 8.4%</span><span>vs. yesterday</span><span class="sparkline">▁▃▂▅▄▆▅█</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Active signals</span><span class="stat-icon green">◉</span></div><div class="stat-value" id="activeSignals">24<span class="value-muted">/ 28</span></div><div class="stat-foot"><span class="trend positive">● Operational</span><span>4 maintenance</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Congested roads</span><span class="stat-icon orange">⌁</span></div><div class="stat-value" id="congestedRoads">06</div><div class="stat-foot"><span class="trend negative">↗ 2 roads</span><span>in last hour</span><span class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Open violations</span><span class="stat-icon red">⚑</span></div><div class="stat-value" id="openViolations">18</div><div class="stat-foot"><span class="trend positive">↘ 12.5%</span><span>vs. yesterday</span></div></article>
+        </div>
+
+        <div class="content-grid main-grid">
+          <article class="panel network-panel">
+            <div class="panel-header"><div><h2>Traffic network</h2><p>Intersection activity across monitored cities</p></div><div class="panel-actions"><span class="live-tag"><i></i> LIVE</span><button class="text-btn" data-goto="live">View details ↗</button></div></div>
+            <div class="map-wrap">
+              <div class="map-legend"><span><i class="legend-dot green-dot"></i> Smooth</span><span><i class="legend-dot amber-dot"></i> Moderate</span><span><i class="legend-dot red-dot"></i> Congested</span></div>
+              <div class="city-map" id="networkMap">
+                <div class="map-road road-h road-h1"></div><div class="map-road road-h road-h2"></div><div class="map-road road-v road-v1"></div><div class="map-road road-v road-v2"></div><div class="map-road road-diag"></div>
+                <div class="map-block block-a"></div><div class="map-block block-b"></div><div class="map-block block-c"></div><div class="map-block block-d"></div><div class="map-block block-e"></div><div class="map-block block-f"></div>
+                <div class="map-label label-a">RIVERFRONT</div><div class="map-label label-b">CENTRAL DISTRICT</div><div class="map-label label-c">EAST MARKET</div>
+                <button class="map-pin pin-a" data-intersection="0" title="Hazratganj Junction"><i></i><span>H</span></button>
+                <button class="map-pin pin-b congested" data-intersection="1" title="Gomti Nagar Crossing"><i></i><span>G</span></button>
+                <button class="map-pin pin-c moderate" data-intersection="2" title="Charbagh Crossing"><i></i><span>C</span></button>
+                <button class="map-pin pin-d" data-intersection="3" title="Alambagh Junction"><i></i><span>A</span></button>
+                <button class="map-pin pin-e moderate" data-intersection="4" title="Indira Nagar"><i></i><span>I</span></button>
+                <div class="map-scale">N ↑ <span>500 m</span></div>
+              </div>
+            </div>
+            <div class="map-footer"><span><b class="footer-dot"></b> 24 intersections monitored</span><span>Last synced <strong id="lastSynced">just now</strong></span></div>
+          </article>
+          <article class="panel signal-summary">
+            <div class="panel-header"><div><h2>Signal status</h2><p>Current intersection cycles</p></div><button class="more-btn">···</button></div>
+            <div class="signal-list" id="signalSummary"></div>
+            <button class="outline-btn full-btn" data-goto="signals">Manage all signals <span>→</span></button>
+          </article>
+        </div>
+
+        <div class="content-grid lower-grid">
+          <article class="panel chart-panel"><div class="panel-header"><div><h2>Traffic flow</h2><p>Vehicle count throughout the day</p></div><select class="select-control compact" id="trafficPeriod"><option value="today">Today</option><option value="week">This week</option></select></div><div class="chart-legend"><span><i class="legend-line"></i> Vehicle volume</span><span class="chart-unit">VEHICLES / HOUR</span></div><canvas id="flowChart" height="210"></canvas></article>
+          <article class="panel alerts-panel"><div class="panel-header"><div><h2>Recent alerts</h2><p>Events that need attention</p></div><button class="text-btn" data-goto="live">See all ↗</button></div><div class="alert-list" id="alertList"></div></article>
+        </div>
+        <div class="panel bottom-table"><div class="panel-header"><div><h2>Top intersections</h2><p>Highest traffic volume right now</p></div><button class="text-btn" data-goto="intersections">All intersections ↗</button></div><div class="table-wrap"><table><thead><tr><th>INTERSECTION</th><th>CITY</th><th>VEHICLES / HR</th><th>DENSITY</th><th>SIGNAL</th><th>STATUS</th></tr></thead><tbody id="topIntersectionRows"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-live">
+        <div class="section-intro"><div><p class="eyebrow">NETWORK MONITORING</p><h1>Live traffic monitor</h1><p class="subheading">Monitor traffic density and road conditions in real time (simulated).</p></div><button class="primary-btn" id="pauseSimulation">Ⅱ Pause simulation</button></div>
+        <div class="stats-grid compact-stats"><article class="stat-card"><div class="stat-top"><span>Vehicles in network</span><span class="stat-icon blue">▣</span></div><div class="stat-value" id="liveVehicles">12,486</div><div class="stat-foot"><span class="trend positive">Live estimate</span></div></article><article class="stat-card"><div class="stat-top"><span>Average speed</span><span class="stat-icon green">↗</span></div><div class="stat-value">32 <small>km/h</small></div><div class="stat-foot"><span>Across active roads</span></div></article><article class="stat-card"><div class="stat-top"><span>High density zones</span><span class="stat-icon red">⌁</span></div><div class="stat-value" id="highDensity">06</div><div class="stat-foot"><span>Require attention</span></div></article></div>
+        <div class="panel"><div class="panel-header"><div><h2>Road conditions</h2><p>Density updates automatically while simulation is running</p></div><input id="roadSearch" class="search-control" placeholder="⌕  Search road or city..." /></div><div class="road-grid" id="roadGrid"></div></div>
+        <div class="panel alert-feed-panel"><div class="panel-header"><div><h2>Live event feed</h2><p>System-generated simulation events</p></div><span class="live-tag"><i></i> STREAMING</span></div><div id="eventFeed" class="event-feed"></div></div>
+      </section>
+
+      <section class="page" id="page-signals">
+        <div class="section-intro"><div><p class="eyebrow">INTERSECTION OPERATIONS</p><h1>Signal control</h1><p class="subheading">Adjust signal phases and run automated traffic cycles.</p></div><button class="primary-btn" id="autoOptimize">✧ Optimize all signals</button></div>
+        <div class="notice"><span>ⓘ</span><div><strong>Simulation controls</strong><p>Signal changes are simulated locally in this browser. They do not control real-world traffic lights.</p></div></div>
+        <div class="signal-control-grid" id="signalControlGrid"></div>
+      </section>
+
+      <section class="page" id="page-analytics">
+        <div class="section-intro"><div><p class="eyebrow">PERFORMANCE INSIGHTS</p><h1>Traffic analytics</h1><p class="subheading">Understand traffic patterns and network performance.</p></div><button class="primary-btn" id="exportAnalytics">↓ Export report</button></div>
+        <div class="stats-grid"><article class="stat-card"><div class="stat-top"><span>Daily throughput</span><span class="stat-icon blue">▣</span></div><div class="stat-value">84.2k</div><div class="stat-foot"><span class="trend positive">↗ 6.2%</span><span>this week</span></div></article><article class="stat-card"><div class="stat-top"><span>Avg. travel speed</span><span class="stat-icon green">↗</span></div><div class="stat-value">32.4 <small>km/h</small></div><div class="stat-foot"><span class="trend positive">↗ 3.1%</span><span>this week</span></div></article><article class="stat-card"><div class="stat-top"><span>Network efficiency</span><span class="stat-icon purple">✧</span></div><div class="stat-value">87.6%</div><div class="stat-foot"><span class="trend positive">↗ 2.4%</span><span>this week</span></div></article><article class="stat-card"><div class="stat-top"><span>Avg. wait time</span><span class="stat-icon orange">◷</span></div><div class="stat-value">42 <small>sec</small></div><div class="stat-foot"><span class="trend positive">↘ 8.0%</span><span>this week</span></div></article></div>
+        <div class="content-grid analytics-grid"><article class="panel"><div class="panel-header"><div><h2>Hourly traffic distribution</h2><p>Average vehicle volume by hour</p></div></div><canvas id="hourlyChart" height="260"></canvas></article><article class="panel"><div class="panel-header"><div><h2>Vehicle composition</h2><p>Estimated share by vehicle type</p></div></div><div class="donut-wrap"><canvas id="vehicleChart" width="210" height="210"></canvas><div class="donut-center"><strong>100%</strong><small>VEHICLES</small></div></div><div class="composition-legend"><span><i style="background:#6b8cff"></i> Cars <b>48%</b></span><span><i style="background:#37c9a5"></i> Two-wheelers <b>27%</b></span><span><i style="background:#f3b45c"></i> Buses <b>15%</b></span><span><i style="background:#b18cff"></i> Trucks <b>10%</b></span></div></article></div>
+        <div class="panel"><div class="panel-header"><div><h2>Weekly traffic summary</h2><p>Network-level performance overview</p></div></div><div class="table-wrap"><table><thead><tr><th>DAY</th><th>VEHICLES</th><th>AVG. SPEED</th><th>AVG. WAIT</th><th>NETWORK HEALTH</th></tr></thead><tbody id="weeklyRows"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-violations">
+        <div class="section-intro"><div><p class="eyebrow">ROAD SAFETY</p><h1>Violation management</h1><p class="subheading">Review and track recorded traffic violations (sample records).</p></div><button class="primary-btn" id="addViolation">＋ Add record</button></div>
+        <div class="stats-grid compact-stats"><article class="stat-card"><div class="stat-top"><span>Total records</span><span class="stat-icon blue">▤</span></div><div class="stat-value" id="violationTotal">24</div></article><article class="stat-card"><div class="stat-top"><span>Pending review</span><span class="stat-icon orange">◷</span></div><div class="stat-value" id="violationPending">18</div></article><article class="stat-card"><div class="stat-top"><span>Resolved</span><span class="stat-icon green">✓</span></div><div class="stat-value" id="violationResolved">06</div></article></div>
+        <div class="panel"><div class="panel-header"><div><h2>Violation records</h2><p>Sample data for demonstration only</p></div><div class="table-tools"><input class="search-control" id="violationSearch" placeholder="⌕  Search vehicle..." /><select class="select-control compact" id="violationFilter"><option value="all">All statuses</option><option value="Pending">Pending</option><option value="Resolved">Resolved</option></select></div></div><div class="table-wrap"><table><thead><tr><th>RECORD ID</th><th>VEHICLE NO.</th><th>VIOLATION</th><th>LOCATION</th><th>DATE</th><th>FINE</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="violationRows"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-intersections">
+        <div class="section-intro"><div><p class="eyebrow">NETWORK DIRECTORY</p><h1>Intersections</h1><p class="subheading">Manage monitored junctions across multiple cities.</p></div><button class="primary-btn" id="addIntersectionBtn2">＋ Add intersection</button></div>
+        <div class="panel"><div class="panel-header"><div><h2>Monitored junctions</h2><p id="intersectionCount">24 locations across 5 cities</p></div><div class="table-tools"><input class="search-control" id="intersectionSearch" placeholder="⌕  Search intersection..." /><select class="select-control compact" id="intersectionCity"><option value="all">All cities</option><option>Lucknow</option><option>Delhi</option><option>Mumbai</option><option>Bengaluru</option><option>Jaipur</option></select></div></div><div class="table-wrap"><table><thead><tr><th>INTERSECTION</th><th>CITY</th><th>VEHICLES / HR</th><th>DENSITY</th><th>SIGNAL PHASE</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="intersectionRows"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="section-intro"><div><p class="eyebrow">PREFERENCES</p><h1>Settings</h1><p class="subheading">Configure your local dashboard experience.</p></div></div>
+        <div class="settings-layout"><article class="panel settings-panel"><h2>General preferences</h2><p class="settings-desc">Customize the traffic monitoring dashboard.</p><div class="setting-row"><div><strong>Simulation auto-refresh</strong><small>Update traffic density automatically every few seconds.</small></div><label class="switch"><input type="checkbox" id="settingAutoRefresh" checked><span></span></label></div><div class="setting-row"><div><strong>Sound notifications</strong><small>Visual alerts are always enabled; sound is not used in this demo.</small></div><label class="switch"><input type="checkbox" id="settingSound"><span></span></label></div><div class="setting-row"><div><strong>Compact data tables</strong><small>Use tighter spacing in data tables.</small></div><label class="switch"><input type="checkbox" id="settingCompact"><span></span></label></div><div class="setting-row"><div><strong>Default city</strong><small>Choose the city shown when the dashboard opens.</small></div><select class="select-control" id="defaultCity"><option>All cities</option><option>Lucknow</option><option>Delhi</option><option>Mumbai</option><option>Bengaluru</option><option>Jaipur</option></select></div></article><article class="panel settings-panel"><h2>Data & privacy</h2><p class="settings-desc">All demo records are stored in this browser only.</p><div class="data-info"><span>LOCAL STORAGE</span><strong>Enabled</strong><p>Traffic data, custom intersections and violation updates are saved using your browser's LocalStorage.</p></div><button class="danger-btn" id="resetData">↻ Reset demo data</button></article></div>
+      </section>
+
+      <footer class="app-footer"><span>© 2026 FlowGrid Traffic Operations</span><span>Built with HTML · CSS · JavaScript <i>•</i> Demo environment</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-header"><div><p class="eyebrow">NETWORK MANAGEMENT</p><h2 id="modalTitle">Add intersection</h2></div><button class="close-modal" id="closeModal" aria-label="Close">×</button></div><form id="intersectionForm"><label>Intersection name<input required name="name" placeholder="e.g. University Crossing"></label><label>City<select name="city" required><option>Lucknow</option><option>Delhi</option><option>Mumbai</option><option>Bengaluru</option><option>Jaipur</option></select></label><label>Vehicles per hour<input name="vehicles" type="number" min="0" max="99999" value="850" required></label><div class="modal-actions"><button type="button" class="outline-btn" id="cancelModal">Cancel</button><button class="primary-btn" type="submit">Save intersection</button></div></form></div>
+  </div>
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="charts.js"></script>
+</body>
+</html>
