@@ -28,12 +28,10 @@ This is an educational **simulation**, not a live traffic-control product. Vehic
 Smart-Traffic-Management/
 ├── index.html
 ├── README.md
-├── css/
-│   └── style.css
-└── js/
-    ├── data.js
-    ├── app.js
-    └── charts.js
+├── style.css
+├── data.js
+├── app.js
+└── charts.js
 ```
 
 ## Data storage
